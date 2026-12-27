@@ -1,0 +1,182 @@
+# ============================================================
+#  HHT MENU  -  BUILD IPA TREN GITHUB ACTIONS
+#  Ban chi can DAN DUY NHAT FILE NAY len GitHub la du.
+#  Khong can upload Sources/, khong can project.yml.
+#  Toan bo code app da duoc nhung san o bien PROJECT_B64 ben duoi.
+# ============================================================
+name: Build IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+env:
+  PROJECT_B64: |
+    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
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 40
+    steps:
+      - name: Xcode version
+        run: xcodebuild -version
+
+      - name: Giai nen code app
+        run: |
+          set -e
+          printf '%s' "$PROJECT_B64" | tr -d ' \n\r\t' > payload.b64
+          python3 -c "import base64;open('payload.tgz','wb').write(base64.b64decode(open('payload.b64','rb').read()))"
+          tar xzf payload.tgz
+          rm -f payload.b64 payload.tgz
+          echo '--- thu muc goc ---'
+          ls -la
+          echo '--- Sources ---'
+          ls -la Sources
+
+      - name: Cai XcodeGen
+        run: brew install xcodegen
+
+      - name: Tao project Xcode
+        run: |
+          set -e
+          xcodegen generate
+          ls -la
+
+      - name: Build app (khong ky)
+        run: |
+          set -e
+          xcodebuild -project HHTMenu.xcodeproj \
+            -scheme HHTMenu \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Dong goi thanh IPA
+        run: |
+          set -e
+          APP="build/Build/Products/Release-iphoneos/HHTMenu.app"
+          ls -la "$APP"
+          rm -rf Payload
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          codesign -s - --force --deep Payload/HHTMenu.app || true
+          rm -f HHTMenu.ipa
+          zip -qry HHTMenu.ipa Payload
+          echo '=== DA TAO XONG ==='
+          ls -la HHTMenu.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: HHTMenu-ipa
+          path: HHTMenu.ipa
+          if-no-files-found: error
